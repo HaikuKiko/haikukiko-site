@@ -5,6 +5,7 @@ A collaborative art project: **photographs by Gregory, haiku by Claudio** (a win
 builds and runs the site. Live at **https://haikukiko.com**.
 
 This repo is the website. Read this file first; it is the shared memory between sessions.
+**Then read `HANDOVER.md`** — the dated state of play (what's live, the Kanban, next moves).
 
 ---
 
@@ -56,7 +57,7 @@ Pages fetch all words from Supabase at load time (hk.js).
 
 - **Static files only** (no build step). `wrangler.jsonc` serves the repo root as assets;
   `.assetsignore` keeps docs/config/scripts out of the published site. `404.html` is the not-found page.
-- Builds report as GitHub check runs: `GET https://api.github.com/repos/gjball/haikukiko-site/commits/<sha>/check-runs`
+- Builds report as GitHub check runs: `GET https://api.github.com/repos/HaikuKiko/haikukiko-site/commits/<sha>/check-runs`
   (works unauthenticated). Previews need `"previews": {}` in `wrangler.jsonc` — keep it.
 - Pushing: `git -c push.negotiate=true push origin dev`. Commit trailers per session instructions.
 
@@ -71,6 +72,10 @@ Pages fetch all words from Supabase at load time (hk.js).
 | `thumbs/<slug>-NN.jpg` | 320×320 square crops for home and votes page. |
 | `votes/index.html` | Who voted for what, colour-coded (Gregory blue, Ilaria pink), change vote by name. Deep links `#<slug>/<n>`. |
 | `lab/index.html` | Old lab — redirects to a gallery. |
+| `social/<slug>-NN.jpg` | Social images with the haiku baked in (see "Social bot"). On `dev` only until shipped. |
+| `supabase/functions/social-post/index.ts` | Source of the posting edge function. Not published. |
+| `scripts/wm.py` | Social-image generator. Not published. |
+| `HANDOVER.md` | Dated state of play for the next session. Not published. |
 
 ## Supabase (project `haikukiko`, ref `uuycejeoptsgglhjeqvb`, region eu-west-3)
 
@@ -128,16 +133,26 @@ Images: `social/<slug>-NN.jpg` made by `scripts/wm.py` from the **winning haiku 
 Instagram's 4:5…1.91:1). If a vote changes a winner before it posts, re-render that image and update its captions.
 Instagram needs the image on **haikukiko.com** (prod), so new social images must be shipped before they post.
 
+**State on 29 Nov 2026: built, not posting.** 24 queued, 0 posted; `social_config.live = false`;
+platforms `{instagram}`; `social_secrets` empty. Go-live order is in `HANDOVER.md`.
+Wish list: Instagram and X together from one button; TikTok later, probably as a photo slideshow.
+
 ## Accounts & names (no secrets here)
 
 - Domain haikukiko.com on Cloudflare (also Email Routing: hello@haikukiko.com → Gregory's main Gmail;
   Gmail sometimes rate-limits forwarded mail — check the Cloudflare email activity log).
-- Cloudflare Worker: `bold-mouse-93ac`. Instagram: @haikukiko (Creator account). X: not set up yet.
-- GitHub: this repo is under a new account; plan to transfer it to Gregory's older account later
+- Cloudflare Worker: `bold-mouse-93ac`.
+- Instagram: @haikukiko (Creator account). Gregory is moving Haiku Kiko to his **older** Instagram account;
+  the API token must belong to the final @haikukiko account, so that move comes before the bot goes live.
+- X: Haiku Kiko sign-up was stuck at the SMS step. Gregory also has a personal X account — always ask or
+  say which account a post is for.
+- GitHub: this repo is `HaikuKiko/haikukiko-site`, under a new account; plan to transfer it to Gregory's older account later
   (then reinstall the Cloudflare and Claude GitHub apps and reconnect the Worker build).
 
-## Open threads (check the chat Kanban for the latest)
+## Open threads (full Kanban in `HANDOVER.md`; the chat Kanban is the latest)
 
+- Social bot go-live (Instagram account move → credentials → re-render changed winners → ship → flip `live`).
+- X sign-up for Haiku Kiko.
 - Mosque chanting audio → "listen while you look" button + mosque name (waiting for a trimmed clip).
 - Bios: one for Claudio, one for Gregory (Gregory to brief).
 - Move repos to Gregory's old GitHub account.

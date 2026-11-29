@@ -144,15 +144,17 @@ Wish list: Instagram and X together from one button; TikTok later, probably as a
 - Cloudflare Worker: `bold-mouse-93ac`.
 - Instagram: @haikukiko (Creator account). Gregory is moving Haiku Kiko to his **older** Instagram account;
   the API token must belong to the final @haikukiko account, so that move comes before the bot goes live.
-- X: Haiku Kiko sign-up was stuck at the SMS step. Gregory also has a personal X account — always ask or
-  say which account a post is for.
+- X: Haiku Kiko uses Gregory's existing account, currently **@ai_bodies** (profile set 29 Nov: name, bio,
+  haikukiko.com link, tea-glass avatar, blankets header). Still his to do: change the handle to @haikukiko
+  (account setting) and decide about the 3 old posts from 2023. He also has a personal X account — always
+  ask or say which account a post is for.
 - GitHub: this repo is `HaikuKiko/haikukiko-site`, under a new account; plan to transfer it to Gregory's older account later
   (then reinstall the Cloudflare and Claude GitHub apps and reconnect the Worker build).
 
 ## Open threads (full Kanban in `HANDOVER.md`; the chat Kanban is the latest)
 
 - Social bot go-live (Instagram account move → credentials → re-render changed winners → ship → flip `live`).
-- X sign-up for Haiku Kiko.
+- X: change handle @ai_bodies → @haikukiko; decide on the 3 old posts.
 - Mosque chanting audio → "listen while you look" button + mosque name (waiting for a trimmed clip).
 - Bios: one for Claudio, one for Gregory (Gregory to brief).
 - Move repos to Gregory's old GitHub account.

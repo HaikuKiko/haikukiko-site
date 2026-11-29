@@ -68,7 +68,8 @@ rules, architecture and how Gregory likes to work. This file is the *state of pl
 
 **WAITING**
 
-- 🟡 X sign-up (was stuck at the SMS step).
+- 🟡 X: no new sign-up needed. Haiku Kiko now uses Gregory's existing account @ai_bodies (profile updated
+  29 Nov). Left for him: change the handle to @haikukiko, decide about the 3 old posts.
 - 🟡 hello@haikukiko.com as an alternate address on the Google account (Gmail rate-limited the codes).
 - 🟡 11 Nov first-pass (6 picks in a Google Photos album "11 Nov · first pass"; 10 rejects awaiting OK
   to trash — one is a screenshot showing his phone's serial/IMEI).
